@@ -1,0 +1,6 @@
+---
+include:
+  - board: nice_nano
+    shield: mini_keyboard
+    snippet: studio-rpc-usb-uart
+    artifact-name: mini_keyboard_with_encoder

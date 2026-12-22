@@ -1,0 +1,103 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/mouse.h>
+
+/ {
+    behaviors {
+        // 通用长按/短按：第一个参数是长按动作，第二个是短按动作
+        hm: hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            quick-tap-ms = <0>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&kp>;
+        };
+
+        // 编码器 -> 鼠标滚轮
+        enc_scroll: encoder_scroll {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&msc>, <&msc>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+
+        // 层 1：按键1 + 按键2 = 进入层 2（切换，不松开也算）
+        combo_layer2: combo_layer2 {
+            timeout-ms = <100>;
+            key-positions = <0 1>;
+            layers = <0>;
+            bindings = <&tog 1>;
+        };
+
+        // 按键2 + 按键3 = 进 bootloader（所有层都可用）
+        combo_bootloader: combo_bootloader {
+            timeout-ms = <100>;
+            key-positions = <1 2>;
+            bindings = <&bootloader>;
+        };
+
+        // 层 2：按键1 + 按键2 = 返回层 1（与切到层 2 用同一组键）
+        combo_layer1: combo_layer1 {
+            timeout-ms = <100>;
+            key-positions = <0 1>;
+            layers = <1>;
+            bindings = <&to 0>;
+        };
+
+        // 三个按键同时按 = 忘记所有蓝牙设备
+        combo_bt_clear_all: combo_bt_clear_all {
+            timeout-ms = <100>;
+            key-positions = <0 1 2>;
+            bindings = <&bt BT_CLR_ALL>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        // 层 1
+        default_layer {
+            display-name = "Layer 1";
+            bindings
+                = <&hm ESC RET>          // 按键1：短按回车，长按 Esc
+                , <&hm LG(M) UP>         // 按键2：短按上，长按 Win+M
+                , <&hm LG DOWN>          // 按键3：短按下，长按 Win
+                , <&kp C_MUTE>           // 编码器按下：静音
+                ;
+            sensor-bindings = <&enc_scroll SCRL_DOWN SCRL_UP>; // 顺时针滚轮下，逆时针滚轮上
+        };
+
+        // 层 2
+        layer2 {
+            display-name = "Layer 2";
+            bindings
+                = <&hm ESC RET>          // 按键1：短按回车，长按 Esc
+                , <&lt 2 LEFT>           // 按键2：短按左，长按切层3
+                , <&lt 3 RIGHT>          // 按键3：短按右，长按切层4
+                , <&kp LG(H)>            // 编码器按下：Win+H
+                ;
+            sensor-bindings = <&inc_dec_kp DOWN UP>; // 顺时针下，逆时针上
+        };
+
+        // 层 3（在层 2 中按住按键2时生效）
+        layer3 {
+            display-name = "Layer 3";
+            bindings
+                = <&none>, <&none>, <&none>, <&none>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>; // 顺时针音量减，逆时针音量加
+        };
+
+        // 层 4（在层 2 中按住按键3时生效）
+        layer4 {
+            display-name = "Layer 4";
+            bindings
+                = <&none>, <&none>, <&none>, <&none>;
+            sensor-bindings = <&inc_dec_kp PG_DN PG_UP>; // 顺时针下一页，逆时针上一页
+        };
+    };
+};

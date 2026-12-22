@@ -1,0 +1,10 @@
+---
+file_format: "1"
+id: mini_keyboard
+name: mini
+type: shield
+url: https://github.com/vostoklabs/Mini-numpad-3key
+requires: [nrf52840]
+features:
+  - keys
+  - encoders
