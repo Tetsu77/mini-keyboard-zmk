@@ -20,6 +20,7 @@
             compatible = "zmk,behavior-sensor-rotate-var";
             #sensor-binding-cells = <2>;
             bindings = <&msc>, <&msc>;
+            tap-ms = <20>;
         };
     };
 
@@ -55,6 +56,25 @@
             key-positions = <0 1 2>;
             bindings = <&bt BT_CLR_ALL>;
         };
+
+        // 运行时切换蓝牙通道：按键 + 旋钮按下
+        combo_bt_phone: combo_bt_phone {
+            timeout-ms = <100>;
+            key-positions = <0 3>;
+            bindings = <&bt BT_SEL 0>;
+        };
+
+        combo_bt_pc: combo_bt_pc {
+            timeout-ms = <100>;
+            key-positions = <1 3>;
+            bindings = <&bt BT_SEL 1>;
+        };
+
+        combo_bt_reader: combo_bt_reader {
+            timeout-ms = <100>;
+            key-positions = <2 3>;
+            bindings = <&bt BT_SEL 2>;
+        };
     };
 
     keymap {
@@ -66,7 +86,7 @@
             bindings
                 = <&hm ESC RET>          // 按键1：短按回车，长按 Esc
                 , <&hm LG(M) UP>         // 按键2：短按上，长按 Win+M
-                , <&hm LGUI DOWN>          // 按键3：短按下，长按 Win
+                , <&hm LGUI DOWN>         // 按键3：短按下，长按 Win
                 , <&kp C_MUTE>           // 编码器按下：静音
                 ;
             sensor-bindings = <&enc_scroll SCRL_DOWN SCRL_UP>; // 顺时针滚轮下，逆时针滚轮上
