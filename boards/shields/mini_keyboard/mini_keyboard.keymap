@@ -66,7 +66,7 @@
             bindings
                 = <&hm ESC RET>          // 按键1：短按回车，长按 Esc
                 , <&hm LG(M) UP>         // 按键2：短按上，长按 Win+M
-                , <&hm LG DOWN>          // 按键3：短按下，长按 Win
+                , <&hm LGUI DOWN>          // 按键3：短按下，长按 Win
                 , <&kp C_MUTE>           // 编码器按下：静音
                 ;
             sensor-bindings = <&enc_scroll SCRL_DOWN SCRL_UP>; // 顺时针滚轮下，逆时针滚轮上
