@@ -1,7 +1,47 @@
-name: Build ZMK firmware
+name: Build ZMK firmware (legacy pairing test)
 
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create build directory
+        run: echo "build_dir=$(mktemp -d)" >> $GITHUB_ENV
+
+      - name: West init and update
+        run: |
+          base_dir=/tmp/zmk-config
+          rm -rf "$base_dir"
+          mkdir -p "$base_dir"
+          cp -R config "$base_dir/config"
+          cd "$base_dir"
+          west init -l "$base_dir/config"
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+
+      - name: Allow Legacy pairing for test
+        run: |
+          cd /tmp/zmk-config
+          sed -i '/select BT_SMP_SC_PAIR_ONLY/d' zmk/app/Kconfig
+          echo '--- patched ZMK_BLE Kconfig ---'
+          grep -n -A12 'menuconfig ZMK_BLE' zmk/app/Kconfig | head -20
+
+      - name: Build firmware
+        run: |
+          cd /tmp/zmk-config
+          west build -s zmk/app -d "${{ env.build_dir }}" -b nice_nano -S zmk-usb-logging -- \
+            -DZMK_CONFIG=/tmp/zmk-config/config \
+            -DSHIELD=mini_keyboard \
+            -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini_keyboard_with_encoder_legacy_log
+          path: ${{ env.build_dir }}/zephyr/zmk.uf2
