@@ -16,10 +16,12 @@
         };
 
         // 编码器 -> 鼠标滚轮
+        // 这里用 behavior-sensor-rotate（非 -var）预先固定每格动作，
+        // 是 ZMK 里 &msc 配合编码器比较稳的写法。
         enc_scroll: encoder_scroll {
-            compatible = "zmk,behavior-sensor-rotate-var";
-            #sensor-binding-cells = <2>;
-            bindings = <&msc>, <&msc>;
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
             tap-ms = <20>;
         };
     };
@@ -89,7 +91,7 @@
                 , <&hm LGUI DOWN>         // 按键3：短按下，长按 Win
                 , <&kp C_MUTE>           // 编码器按下：静音
                 ;
-            sensor-bindings = <&enc_scroll SCRL_UP SCRL_DOWN>; // 顺时针滚轮上，逆时针滚轮下
+            sensor-bindings = <&enc_scroll>; // 顺时针滚轮上，逆时针滚轮下
         };
 
         // 层 2
