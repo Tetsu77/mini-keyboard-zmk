@@ -89,7 +89,7 @@
                 , <&hm LGUI DOWN>         // 按键3：短按下，长按 Win
                 , <&kp C_MUTE>           // 编码器按下：静音
                 ;
-            sensor-bindings = <&enc_scroll SCRL_DOWN SCRL_UP>; // 顺时针滚轮下，逆时针滚轮上
+            sensor-bindings = <&enc_scroll SCRL_UP SCRL_DOWN>; // 顺时针滚轮上，逆时针滚轮下
         };
 
         // 层 2
@@ -101,7 +101,7 @@
                 , <&lt 3 RIGHT>          // 按键3：短按右，长按切层4
                 , <&kp LG(H)>            // 编码器按下：Win+H
                 ;
-            sensor-bindings = <&inc_dec_kp DOWN UP>; // 顺时针下，逆时针上
+            sensor-bindings = <&inc_dec_kp UP DOWN>; // 顺时针上，逆时针下
         };
 
         // 层 3（在层 2 中按住按键2时生效）
@@ -109,7 +109,7 @@
             display-name = "Layer 3";
             bindings
                 = <&none>, <&none>, <&none>, <&none>;
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>; // 顺时针音量减，逆时针音量加
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>; // 顺时针音量加，逆时针音量减
         };
 
         // 层 4（在层 2 中按住按键3时生效）
@@ -117,7 +117,7 @@
             display-name = "Layer 4";
             bindings
                 = <&none>, <&none>, <&none>, <&none>;
-            sensor-bindings = <&inc_dec_kp PG_DN PG_UP>; // 顺时针下一页，逆时针上一页
+            sensor-bindings = <&inc_dec_kp PG_UP PG_DN>; // 顺时针上一页，逆时针下一页
         };
     };
 };
